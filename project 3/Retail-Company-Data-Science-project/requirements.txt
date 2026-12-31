@@ -1,0 +1,11 @@
+numpy
+pandas>=2.0
+scipy
+scikit-learn
+matplotlib
+seaborn
+openpyxl
+python-docx
+nbformat
+nbconvert
+ipykernel
