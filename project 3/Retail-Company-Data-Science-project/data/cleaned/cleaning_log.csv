@@ -1,0 +1,24 @@
+problem,rows_affected,action,reason
+Exact duplicate rows in customers,20,Removed,They would double count
+Exact duplicate rows in orders,100,Removed,They would double count
+Missing customer_id,0,Removed,Row cannot be identified
+Repeated customer_id with different values,0,Kept first row,IDs must be unique
+Missing order_id,0,Removed,Row cannot be identified
+Repeated order_id with different values,0,Kept first row,IDs must be unique
+Inconsistent city names,80,Standardised spelling and case,One real value must have one label
+Inconsistent plan names,0,Standardised spelling and case,One real value must have one label
+Inconsistent category names,270,Standardised spelling and case,One real value must have one label
+Inconsistent payment_mode names,0,Standardised spelling and case,One real value must have one label
+Inconsistent status names,0,Standardised spelling and case,One real value must have one label
+Order with missing or unknown customer,0,Removed,Cannot be linked to a customer
+Missing or out-of-range order date,0,Removed,Outside the study period
+Missing or unknown status,0,Removed,Revenue rule needs status
+"Invalid quantity (missing, <=0, >100 or fraction)",40,Removed,Not a plausible retail order
+Missing category or invalid price,0,Removed,Revenue cannot be trusted
+Price outliers (over 10x or under 1/10 of category median),30,Replaced with category median,Likely entry errors; keeps the order for frequency and churn
+Missing or invalid discount,80,Set to 0,Assume no discount was recorded
+Missing payment_mode,60,Filled 'Unknown',Keep the row without guessing
+Missing city,0,Filled 'Unknown',Keep the row without guessing
+Missing plan,0,Filled 'Unknown',Keep the row without guessing
+Missing or implausible age,100,Filled with median age,Median is robust to extremes
+Missing signup date,0,Left blank,No reliable replacement
